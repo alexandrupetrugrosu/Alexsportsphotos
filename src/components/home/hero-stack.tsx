@@ -14,8 +14,8 @@ const frame = "absolute object-cover bg-cover bg-center border-[3px] border-pape
 
 export function HeroStack() {
   return (
-    <figure className="motion-hero-photo relative m-0 flex items-center justify-center overflow-hidden bg-court-deep px-2 py-4 desktop:min-h-[740px] desktop:p-3">
-      <div className="relative aspect-[714/672] w-full max-w-[640px] desktop:max-w-[min(100%,820px)]">
+    <figure className="motion-hero-photo relative m-0 flex items-center justify-center overflow-hidden px-2 pb-6 desktop:min-h-[740px] desktop:py-6 desktop:pr-6 desktop:pl-0">
+      <div className="relative aspect-[714/672] w-full max-w-[680px] desktop:max-w-[min(100%,900px)]">
         <div className="absolute inset-[3%]">
           {shots.map(({ src, alt, pos }) => (
             <img key={src} className={`${frame} lqip-${src} ${pos}`} src={`/img/${src}-800.jpg`} srcSet={`/img/${src}-480.jpg 480w, /img/${src}-800.jpg 800w, /img/${src}-1600.jpg 1600w`} sizes="(min-width: 900px) 22vw, 42vw" width="800" height="1000" alt={alt} fetchPriority="high" decoding="async" />
