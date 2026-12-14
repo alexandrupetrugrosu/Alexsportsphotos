@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website", locale: "de_DE", siteName: site.name,
     title, description,
-    images: [{ url: "/img/og.jpg", width: 1200, height: 630, alt: "Handballfoto von Alexsportsphotos" }],
+    images: [{ url: "/img/og-collage.jpg", width: 1200, height: 630, alt: "Collage mit Handballfotos von Alexsportsphotos" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/img/og.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/img/og-collage.jpg"] },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
