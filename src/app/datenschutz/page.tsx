@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { ogImages, twitterImages } from "@/lib/og";
 import { ButtonLink } from "@/components/button-link";
 import { CourtLines } from "@/components/court-lines";
 
-export const metadata: Metadata = { title: "Datenschutz", description: "Datenschutzerklärung von Alexsportsphotos", alternates: { canonical: "/datenschutz" }, robots: { index: false, follow: true }, openGraph: { title: "Datenschutz | Alexsportsphotos", description: "Datenschutzerklärung von Alexsportsphotos", url: "/datenschutz" }, twitter: { title: "Datenschutz | Alexsportsphotos", description: "Datenschutzerklärung von Alexsportsphotos" } };
+export const metadata: Metadata = { title: "Datenschutz", description: "Datenschutzerklärung von Alexsportsphotos", alternates: { canonical: "/datenschutz" }, robots: { index: false, follow: true }, openGraph: { images: ogImages, title: "Datenschutz | Alexsportsphotos", description: "Datenschutzerklärung von Alexsportsphotos", url: "/datenschutz" }, twitter: { card: "summary_large_image", images: twitterImages, title: "Datenschutz | Alexsportsphotos", description: "Datenschutzerklärung von Alexsportsphotos" } };
 
 export default function Page() {
   return (

@@ -1,9 +1,10 @@
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
+import { ogImages, twitterImages } from "@/lib/og";
 import { ButtonLink } from "@/components/button-link";
 import { CourtLines } from "@/components/court-lines";
 
-export const metadata: Metadata = { title: "Alexandru Grosu", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", alternates: { canonical: "/karte" }, robots: { index: false, follow: true }, openGraph: { title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", url: "/karte" }, twitter: { title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien." } };
+export const metadata: Metadata = { title: "Alexandru Grosu", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", alternates: { canonical: "/karte" }, robots: { index: false, follow: true }, openGraph: { images: ogImages, title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", url: "/karte" }, twitter: { card: "summary_large_image", images: twitterImages, title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien." } };
 
 export default function Page() {
   return (

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { ogImages, twitterImages } from "@/lib/og";
 import { ButtonLink } from "@/components/button-link";
 import { CourtLines } from "@/components/court-lines";
 
-export const metadata: Metadata = { title: "Impressum", description: "Impressum von Alexsportsphotos", alternates: { canonical: "/impressum" }, robots: { index: false, follow: true }, openGraph: { title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos", url: "/impressum" }, twitter: { title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos" } };
+export const metadata: Metadata = { title: "Impressum", description: "Impressum von Alexsportsphotos", alternates: { canonical: "/impressum" }, robots: { index: false, follow: true }, openGraph: { images: ogImages, title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos", url: "/impressum" }, twitter: { card: "summary_large_image", images: twitterImages, title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos" } };
 
 export default function Page() {
   return (
