@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { ogImages, twitterImages } from "@/lib/og";
 import { ButtonLink } from "@/components/button-link";
 import { CourtLines } from "@/components/court-lines";
 
-export const metadata: Metadata = { title: "Impressum", description: "Impressum von Alexsportsphotos", alternates: { canonical: "/impressum" }, robots: { index: false, follow: true }, openGraph: { title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos", url: "/impressum" }, twitter: { title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos" } };
+export const metadata: Metadata = { title: "Impressum", description: "Impressum von Alexsportsphotos", alternates: { canonical: "/impressum" }, robots: { index: false, follow: true }, openGraph: { images: ogImages, title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos", url: "/impressum" }, twitter: { card: "summary_large_image", images: twitterImages, title: "Impressum | Alexsportsphotos", description: "Impressum von Alexsportsphotos" } };
 
 export default function Page() {
   return (
@@ -11,7 +12,9 @@ export default function Page() {
   <h2>Angaben nach § 5 DDG</h2>
   <p>Alexandru Petru Grosu<br />Alexsportsphotos<br />Offinger Straße 1<br />86156 Augsburg</p>
   <h2>Kontakt</h2>
-  <p>E-Mail: <a href="mailto:kontakt@alexsportsphotos.de">kontakt@alexsportsphotos.de</a><br />Instagram: <a href="https://www.instagram.com/alexsportsphotos.de/">@alexsportsphotos.de</a></p>
+  <p>E-Mail: <a href="mailto:kontakt@alexsportsphotos.de">kontakt@alexsportsphotos.de</a><br />Telefon und WhatsApp: <a href="tel:+491624109827">+49 162 4109827</a><br />Instagram: <a href="https://www.instagram.com/alexsportsphotos.de/">@alexsportsphotos.de</a></p>
+  <h2>Handwerkskammer</h2>
+  <p>Eingetragen in das Verzeichnis der zulassungsfreien Handwerke bei der Handwerkskammer für Schwaben, Siebentischstraße 52–58, 86161 Augsburg. Gewerk: Fotografen-Handwerk.</p>
   <h2>Umsatzsteuer</h2>
   <p>Kleinunternehmer nach § 19 UStG. Es wird keine Umsatzsteuer berechnet.</p>
   <h2>Verantwortlich für den Inhalt</h2>

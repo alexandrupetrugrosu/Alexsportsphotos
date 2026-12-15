@@ -1,8 +1,10 @@
+import { site } from "@/lib/site";
 import type { Metadata } from "next";
+import { ogImages, twitterImages } from "@/lib/og";
 import { ButtonLink } from "@/components/button-link";
 import { CourtLines } from "@/components/court-lines";
 
-export const metadata: Metadata = { title: "Alexandru Grosu", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", alternates: { canonical: "/karte" }, robots: { index: false, follow: true }, openGraph: { title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", url: "/karte" }, twitter: { title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien." } };
+export const metadata: Metadata = { title: "Alexandru Grosu", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", alternates: { canonical: "/karte" }, robots: { index: false, follow: true }, openGraph: { images: ogImages, title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien.", url: "/karte" }, twitter: { card: "summary_large_image", images: twitterImages, title: "Alexandru Grosu | Alexsportsphotos", description: "Handball-Fotograf aus Augsburg. Kontakt speichern, Spiel anfragen, Galerien." } };
 
 export default function Page() {
   return (
@@ -13,7 +15,7 @@ export default function Page() {
     <p className="text-[1.3rem] leading-[1.45] desktop:text-2xl">Handball-Fotograf aus Augsburg. Die meisten Bilder sind direkt nach Abpfiff online.</p>
     <div className="mt-7 flex flex-wrap gap-3 flex-col [&>a]:text-center">
       <ButtonLink href="/alexsportsphotos.vcf" download variant="primary">Kontakt speichern</ButtonLink>
-      <ButtonLink href="https://galerie.alexsportsphotos.de/" variant="ghost">Zu den Galerien</ButtonLink>
+      <ButtonLink href={site.galleries} variant="ghost">Zu den Galerien</ButtonLink>
       <ButtonLink href="/" variant="ghost">Zur Website</ButtonLink>
     </div>
     <h2 className="mt-11 text-[2rem]">Spiel anfragen</h2>
