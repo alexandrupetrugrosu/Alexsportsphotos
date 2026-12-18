@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react";
 
 // Stand 10.12.2026, aus Pixieset + iCloud (nur Handball), Herleitung in der Tabelle "Website-Zahlen".
 // Ø = nur Einzelspiele mit eigener Galerie und 70 bis 220 Bildern (24 Spiele, Ø 138,1).
-// Gebuchte Spiele = Spiele, die ein Team vorab gebucht hat (Stand 10.12.2026: 10).
+// Gebuchte Spiele = Spiele, die ein Team vorab gebucht hat (Stand 18.12.2026: 11, inkl. Friedberg – Lengfeld mA).
 // "plus" zeigt ein "+" hinter der Zahl, falls später bewusst gerundet wird.
 const statistics = [
   { value: 11439, plus: false, duration: 2600, steepness: 7.5, label: "Gelieferte Bilder", detail: "Spielmomente. Ausgewählt und bearbeitet." },
   { value: 138, plus: false, duration: 2600, steepness: 7.5, label: "Bilder pro Spiel im Schnitt", detail: "Vom Anwurf bis zum letzten Jubel." },
-  { value: 10, plus: false, duration: 2200, steepness: 3, label: "Gebuchte Spiele", detail: "Von Teams vorab gebucht." },
+  { value: 11, plus: false, duration: 2200, steepness: 3, label: "Gebuchte Spiele", detail: "Von Teams vorab gebucht." },
   { value: 66, plus: false, duration: 2500, steepness: 3, label: "Vereine fotografiert", detail: "Jugend, Damen und Herren." },
 ];
 const formatNumber = new Intl.NumberFormat("de-DE");
