@@ -69,7 +69,7 @@
 /* A single motion language: quick feedback, soft landings, photography first. */
 .reading-progress {
   position: fixed; inset: 0 0 auto; height: 3px; z-index: 80;
-  background: rgb(240 238 233 / .55); transform-origin: left;
+  background: var(--color-accent); transform-origin: left;
   transform: scaleX(var(--reading-progress, 0)); pointer-events: none;
 }
 .motion-hero-photo { overflow: hidden; }
@@ -183,8 +183,8 @@ main > section.bg-paper + section.bg-paper.pt-0 {
 }
 @keyframes reading-complete {
   0% { filter: brightness(1); box-shadow: 0 0 0 transparent; }
-  35% { filter: brightness(1.45); box-shadow: 0 0 18px 3px rgb(240 238 233 / .35); }
-  100% { filter: brightness(1); box-shadow: 0 0 5px rgb(240 238 233 / .2); }
+  35% { filter: brightness(1.45); box-shadow: 0 0 18px 3px #f26b1d88; }
+  100% { filter: brightness(1); box-shadow: 0 0 5px #f26b1d44; }
 }
 /* Native modal dialog: focus stays inside and the header remains underneath. */
 .photo-lightbox {
