@@ -159,7 +159,6 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
                 <span aria-live="polite" aria-atomic="true" className="min-w-16 text-center text-sm text-paper/70 tabular-nums">{active! + 1} / {photos.length}</span>
                 <button type="button" className="lightbox-control" aria-label="Nächstes Bild" onClick={() => move(1)}>Weiter</button>
               </div>
-              <p className="m-0 max-w-[70ch] text-center text-sm text-paper/70">{photo.alt}</p>
             </div>
           </div>
         )}
