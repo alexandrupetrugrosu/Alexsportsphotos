@@ -44,6 +44,9 @@ export function SiteMotion() {
         if (target.getBoundingClientRect().top > window.innerHeight) target.setAttribute("data-reveal-pending", "");
         observer.observe(target);
       });
+      // Mit Scroll-Timeline (CSS) läuft die Leiste ohne JavaScript im Compositor und hängt beim schnellen Wischen nicht hinterher.
+      const cssTimeline = typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
+      const bar = document.querySelector<HTMLElement>(".reading-progress");
       let frame = 0;
       const update = () => {
         frame = 0;
@@ -55,7 +58,8 @@ export function SiteMotion() {
         if (reachedBottom && !wasComplete) root.setAttribute("data-scroll-complete", "");
         else if (wasComplete && (remaining > 80 || distance <= 20)) root.removeAttribute("data-scroll-complete");
         const progress = reachedBottom ? 1 : distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
-        root.style.setProperty("--reading-progress", String(progress));
+        // Nur an der Leiste setzen, nicht an <html>: sonst rechnet der Browser bei jedem Bild die Styles der ganzen Seite neu.
+        if (!cssTimeline && bar) bar.style.setProperty("--reading-progress", String(progress));
       };
       const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
       window.addEventListener("scroll", onScroll, { passive: true });
@@ -96,7 +100,7 @@ export function SiteMotion() {
         window.removeEventListener("resize", onScroll);
         cancelAnimationFrame(frame);
         cleanups.forEach((cleanup) => cleanup());
-        root.style.removeProperty("--reading-progress");
+        document.querySelector<HTMLElement>(".reading-progress")?.style.removeProperty("--reading-progress");
         root.removeAttribute("data-scroll-complete");
       };
     };
