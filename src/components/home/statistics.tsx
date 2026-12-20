@@ -7,10 +7,10 @@ import { useEffect, useRef } from "react";
 // Gebuchte Spiele = Spiele, die ein Team vorab gebucht hat (Stand 10.12.2026: 10).
 // "plus" zeigt ein "+" hinter der Zahl, falls später bewusst gerundet wird.
 const statistics = [
-  { value: 11439, plus: false, duration: 2600, steepness: 7.5, label: "Gelieferte Bilder", detail: "Spielmomente. Ausgewählt und bearbeitet." },
-  { value: 138, plus: false, duration: 2600, steepness: 7.5, label: "Bilder pro Spiel im Schnitt", detail: "Vom Anwurf bis zum letzten Jubel." },
-  { value: 10, plus: false, duration: 2200, steepness: 3, label: "Gebuchte Spiele", detail: "Von Teams vorab gebucht." },
-  { value: 66, plus: false, duration: 2500, steepness: 3, label: "Vereine fotografiert", detail: "Jugend, Damen und Herren." },
+  { value: 11439, plus: false, duration: 2600, steepness: 7.5, label: "Gelieferte Bilder" },
+  { value: 138, plus: false, duration: 2600, steepness: 7.5, label: "Bilder pro Spiel im Schnitt" },
+  { value: 10, plus: false, duration: 2200, steepness: 3, label: "Gebuchte Spiele" },
+  { value: 66, plus: false, duration: 2500, steepness: 3, label: "Vereine fotografiert" },
 ];
 const formatNumber = new Intl.NumberFormat("de-DE");
 
@@ -84,7 +84,7 @@ export function Statistics() {
         <h2 id="statistiken" className="mb-10 desktop:mb-14">Spielmomente in Zahlen.</h2>
         <dl className="m-0 grid gap-9 min-[600px]:grid-cols-2 desktop:grid-cols-[1.45fr_1fr_1fr_1fr] desktop:gap-0">
           {statistics.map((stat, index) => (
-            <div key={stat.label} className={`flex flex-col border-t border-court/15 pt-6 desktop:pt-0 desktop:border-t-0 ${index > 0 ? "desktop:border-l desktop:pl-8" : "desktop:pr-8"}`}>
+            <div key={stat.label} className={`flex flex-col border-t border-court/15 pt-6 desktop:pt-0 desktop:border-t-0 ${index > 0 ? "desktop:border-l desktop:pl-8" : ""} ${index < 3 ? "desktop:pr-8" : ""}`}>
               <dt className="order-2 mt-3 text-xl font-semibold">{stat.label}</dt>
               <dd className="order-1 m-0 font-display text-[clamp(5rem,15vw,8rem)] desktop:text-[clamp(4.5rem,6.4vw,6.75rem)] leading-[.9] font-extrabold tracking-[-.03em] text-court tabular-nums">
                 <span aria-hidden="true" data-stat-number className="stat-number">
@@ -97,7 +97,6 @@ export function Statistics() {
                 </span>
                 <span className="sr-only">{stat.plus ? "über " : ""}{formatNumber.format(stat.value)}</span>
               </dd>
-              <dd className="order-3 m-0 mt-2 max-w-[28ch] text-base text-muted">{stat.detail}</dd>
             </div>
           ))}
         </dl>
