@@ -45,7 +45,7 @@ export function Gallery() {
       <figcaption className="mt-[18px] text-base opacity-75">Frisch Auf! Göppingen, B- und A-Jugend, November 2026</figcaption>
       </figure>
       <div id="galerien" className="mt-7 flex flex-wrap gap-3">
-        <ButtonLink href={site.galleries} variant="ghost">Vollständige Spielgalerien ansehen</ButtonLink>
+        <ButtonLink href={site.galleries} variant="ghost">Alle Galerien ansehen</ButtonLink>
       </div>
     </div>
   </section>
