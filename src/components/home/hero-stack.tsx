@@ -18,7 +18,7 @@ export function HeroStack() {
       <div className="relative aspect-[714/672] w-full max-w-[680px] desktop:max-w-[min(100%,900px)]">
         <div className="absolute inset-[3%]">
           {shots.map(({ src, alt, pos }) => (
-            <img key={src} className={`${frame} lqip-${src} ${pos}`} src={`/img/${src}-800.webp`} srcSet={`/img/${src}-480.webp 480w, /img/${src}-800.webp 800w, /img/${src}-1100.webp 1100w, /img/${src}-1600.webp 1600w`} sizes="(min-width: 900px) 22vw, 42vw" width="800" height="1000" alt={alt} fetchPriority="high" decoding="async" />
+            <img key={src} className={`${frame} lqip-${src} ${pos}`} src={`/img/${src}-800.webp`} srcSet={`/img/${src}-480.webp 480w, /img/${src}-800.webp 800w, /img/${src}-1100.webp 1100w, /img/${src}-1600.webp 1600w`} sizes="(min-width: 900px) 22vw, 42vw" width="800" height="1000" alt={alt} fetchPriority={src === "stack-main" ? "high" : "low"} decoding="async" />
           ))}
         </div>
       </div>
