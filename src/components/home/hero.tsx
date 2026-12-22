@@ -4,18 +4,19 @@ import { HeroStack } from "./hero-stack";
 
 export function Hero() {
   return (
-    <section className="motion-hero flex flex-col bg-court text-paper desktop:grid desktop:grid-cols-[1.1fr_1fr]">
-      <div className="relative flex items-center overflow-hidden px-6 pt-[38px] pb-[34px] desktop:px-14 desktop:pt-16 desktop:pb-14">
+    <section className="motion-hero overflow-hidden bg-court text-paper">
+      <div className="wrap flex flex-col desktop:grid desktop:grid-cols-[1.1fr_1fr] desktop:gap-10">
+      <div className="relative flex items-center pt-[38px] pb-[34px] desktop:pt-16 desktop:pb-14">
         <CourtFull className="top-1/2 left-1/2 w-[92%] -translate-x-1/2 -translate-y-1/2 opacity-[.07]" />
         <div className="relative w-full">
           <hgroup>
-            <h1 className="text-[clamp(3.1rem,10vw,5.6rem)] leading-[.98] tracking-[-.015em] desktop:text-[clamp(4rem,6.6vw,7rem)]">
+            <h1 className="text-[clamp(3.1rem,10vw,5.6rem)] leading-[.98] tracking-[-.015em] desktop:text-[clamp(3.6rem,6.4vw,6.4rem)]">
               <span className="block">Euer Spiel.</span>{" "}
               <span className="block">Die Bilder noch</span>{" "}
               <span className="block">vor dem Duschen.</span>
             </h1>
           </hgroup>
-          <p className="mt-[22px] max-w-[41ch] text-[1.05rem] leading-[1.55] text-[#d4d8e0] desktop:mt-7 desktop:text-[1.2rem]">Handballfotograf aus Augsburg. Vom Jugendspiel bis zur Jugendbundesliga – in Bayern und Baden-Württemberg.</p>
+          <p className="mt-[22px] max-w-[41ch] text-[1.05rem] leading-[1.55] text-[#d4d8e0] desktop:mt-7 desktop:text-[1.2rem]">Handballfotograf aus Augsburg. Vom Jugendspiel bis zur Jugendbundesliga – in Bayern und Baden‑Württemberg.</p>
           <div className="mt-[30px] flex flex-wrap gap-3.5">
             <ButtonLink href="/#kontakt">Spiel anfragen</ButtonLink>
             <ButtonLink href="/#bilder" variant="ghost">Impressionen ansehen</ButtonLink>
@@ -27,6 +28,7 @@ export function Hero() {
         </div>
       </div>
       <HeroStack />
+      </div>
     </section>
   );
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s | Alexsportsphotos" },
   description,
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/icon-96.png", sizes: "96x96", type: "image/png" }], apple: "/apple-touch-icon.png" },
   openGraph: {
     type: "website", locale: "de_DE", siteName: site.name,
     title, description,

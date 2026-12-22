@@ -6,7 +6,7 @@ import { CourtFull } from "@/components/court-full";
 export function Services() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-paper text-court" aria-labelledby="leistung">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
+    <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="leistung">Das bekommt euer Team</h2>
       <ul className="m-0 list-none p-0 [&>li]:relative [&>li]:max-w-[62ch] [&>li]:border-b-2 [&>li]:border-court/15 [&>li]:py-[18px] [&>li]:pl-[26px] [&>li]:desktop:py-[22px] [&>li]:desktop:text-[1.35rem] [&>li]:desktop:leading-[1.45] [&>li:first-child]:pt-0 [&>li]:before:absolute [&>li]:before:top-[30px] [&>li]:before:left-0 [&>li]:before:h-[3px] [&>li]:before:w-3 [&>li]:before:bg-court [&>li]:before:content-[''] [&>li:first-child]:before:top-3">
         <li><strong>Rund 130 bearbeitete Bilder pro Spiel.</strong> Aktion, Jubel, Bank und Mannschaftsfoto.</li>
@@ -23,8 +23,8 @@ export function Services() {
 export function Process() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-court-mid text-paper" aria-labelledby="ablauf">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))]">
-      <h2 id="ablauf">So läuft's</h2>
+    <div className="wrap">
+      <h2 id="ablauf">So läuft’s</h2>
       <ol className="mt-11 grid list-none gap-9 p-0 desktop:grid-cols-3 desktop:gap-10 [&>li]:relative [&>li]:border-t-2 [&>li]:border-paper/30 [&>li]:pt-[22px] [&_h3]:mb-2.5 [&_h3]:text-[2.1rem] [&_p]:max-w-[38ch] [&_p]:text-[1.2rem] [&_p]:leading-normal [&_p]:desktop:text-[1.3rem]">
         <li><span className="mb-3.5 block font-display text-[4.5rem] leading-[.8] font-extrabold text-paper/45">1</span><h3>Anfragen</h3><p>Schreibt mir Datum, Mannschaft und Halle, per Instagram oder Mail. Ich melde mich schnell zurück, meistens noch am selben Tag, und sage euch, ob ich Zeit habe und was es kostet.</p></li>
         <li><span className="mb-3.5 block font-display text-[4.5rem] leading-[.8] font-extrabold text-paper/45">2</span><h3>Spieltag</h3><p>Ich bin vor dem Anwurf in der Halle, mache schon beim Aufwärmen ein paar Bilder und fotografiere dann das ganze Spiel. Ihr müsst euch um nichts kümmern.</p></li>
@@ -38,10 +38,10 @@ export function Process() {
 export function Gallery() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-court text-paper [&_h2]:mb-9" aria-labelledby="bilder">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))]">
+    <div className="wrap">
       <h2 id="bilder">Impressionen aus den letzten Spielen</h2>
       <figure className="m-0">
-      <PhotoGallery photos={[{"src":"/img/fag-1-1600.jpg","srcSet":"/img/fag-1-480.jpg 480w, /img/fag-1-800.jpg 800w, /img/fag-1-1600.jpg 1600w","alt":"Göppinger Spieler mit der Nummer 6 springt über den Abwehrspieler zum Wurf","width":1600,"height":2000},{"src":"/img/fag-2-1600.jpg","srcSet":"/img/fag-2-480.jpg 480w, /img/fag-2-800.jpg 800w, /img/fag-2-1600.jpg 1600w","alt":"Spieler wirft im Fallen auf das Tor, der Torwart streckt sich","width":1600,"height":2000},{"src":"/img/fag-3-1600.jpg","srcSet":"/img/fag-3-480.jpg 480w, /img/fag-3-800.jpg 800w, /img/fag-3-1600.jpg 1600w","alt":"Torwart springt mit ausgebreiteten Armen gegen einen Wurf aus dem Rückraum","width":1600,"height":2000},{"src":"/img/fag-4-1600.jpg","srcSet":"/img/fag-4-480.jpg 480w, /img/fag-4-800.jpg 800w, /img/fag-4-1600.jpg 1600w","alt":"Zweikampf am Kreis zwischen Göppingen und der Abwehr in Rot","width":1600,"height":2000},{"src":"/img/fag-5-1600.jpg","srcSet":"/img/fag-5-480.jpg 480w, /img/fag-5-800.jpg 800w, /img/fag-5-1600.jpg 1600w","alt":"Göppinger Spieler mit der Nummer 11 holt im Sprung zum Wurf aus","width":1600,"height":2000},{"src":"/img/fag-6-1600.jpg","srcSet":"/img/fag-6-480.jpg 480w, /img/fag-6-800.jpg 800w, /img/fag-6-1600.jpg 1600w","alt":"Göppinger A-Jugend-Spieler läuft mit dem Ball auf die Abwehr zu","width":1600,"height":2000}]} />
+      <PhotoGallery photos={[{"src":"/img/fag-1-1600.webp","srcSet":"/img/fag-1-480.webp 480w, /img/fag-1-800.webp 800w, /img/fag-1-1100.webp 1100w, /img/fag-1-1600.webp 1600w","alt":"Göppinger Spieler mit der Nummer 6 springt über den Abwehrspieler zum Wurf","width":1600,"height":2000},{"src":"/img/fag-2-1600.webp","srcSet":"/img/fag-2-480.webp 480w, /img/fag-2-800.webp 800w, /img/fag-2-1100.webp 1100w, /img/fag-2-1600.webp 1600w","alt":"Spieler wirft im Fallen auf das Tor, der Torwart streckt sich","width":1600,"height":2000},{"src":"/img/fag-3-1600.webp","srcSet":"/img/fag-3-480.webp 480w, /img/fag-3-800.webp 800w, /img/fag-3-1100.webp 1100w, /img/fag-3-1600.webp 1600w","alt":"Torwart springt mit ausgebreiteten Armen gegen einen Wurf aus dem Rückraum","width":1600,"height":2000},{"src":"/img/fag-4-1600.webp","srcSet":"/img/fag-4-480.webp 480w, /img/fag-4-800.webp 800w, /img/fag-4-1100.webp 1100w, /img/fag-4-1600.webp 1600w","alt":"Zweikampf am Kreis zwischen Göppingen und der Abwehr in Rot","width":1600,"height":2000},{"src":"/img/fag-5-1600.webp","srcSet":"/img/fag-5-480.webp 480w, /img/fag-5-800.webp 800w, /img/fag-5-1100.webp 1100w, /img/fag-5-1600.webp 1600w","alt":"Göppinger Spieler mit der Nummer 11 holt im Sprung zum Wurf aus","width":1600,"height":2000},{"src":"/img/fag-6-1600.webp","srcSet":"/img/fag-6-480.webp 480w, /img/fag-6-800.webp 800w, /img/fag-6-1100.webp 1100w, /img/fag-6-1600.webp 1600w","alt":"Göppinger A-Jugend-Spieler läuft mit dem Ball auf die Abwehr zu","width":1600,"height":2000}]} />
       <figcaption className="mt-[18px] text-base opacity-75">Frisch Auf! Göppingen, B- und A-Jugend, November 2026</figcaption>
       </figure>
       <div id="galerien" className="mt-7 flex flex-wrap gap-3">
@@ -55,7 +55,7 @@ export function Gallery() {
 export function About() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-paper text-court" aria-labelledby="ich">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
+    <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="ich">Ich bin Alex</h2>
       <div>
         <p className="text-[1.3rem] leading-[1.45] desktop:text-2xl">Ich komme aus Augsburg und spiele selbst Handball. Seit 2025 fotografiere ich Handballspiele, seit Mai 2026 als Alexsportsphotos, vom Jugendspiel bis zur Jugendbundesliga.</p>
@@ -69,7 +69,7 @@ export function About() {
 export function Pricing() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-paper text-court" aria-labelledby="preise">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
+    <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="preise">Preise</h2>
       <div>
         <table className="mb-[22px] w-full border-collapse [&_th]:border-b-2 [&_th]:border-court/15 [&_th]:py-4 [&_th]:pr-4 [&_th]:text-left [&_th]:align-baseline [&_th]:text-[1.15rem] [&_th]:font-medium [&_th]:desktop:text-[1.3rem] [&_td]:border-b-2 [&_td]:border-court/15 [&_td]:py-4 [&_td]:text-right [&_td]:align-baseline [&_td]:font-display [&_td]:text-[2.3rem] [&_td]:leading-none [&_td]:font-extrabold [&_td]:whitespace-nowrap">
@@ -92,7 +92,7 @@ export function Pricing() {
 export function Experience() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-court-mid text-paper" aria-labelledby="turniere">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
+    <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="turniere">Hier war ich schon</h2>
       <div>
         <ul className="m-0 mb-2 list-none p-0 [&>li]:grid [&>li]:gap-0.5 [&>li]:border-b-2 [&>li]:border-paper/20 [&>li]:py-4 [&>li:first-child]:pt-0 [&_strong]:font-display [&_strong]:text-[clamp(1.9rem,3vw,2.6rem)] [&_strong]:leading-none [&_strong]:font-extrabold [&_span]:text-[1.1rem] [&_span]:opacity-80">
@@ -113,7 +113,7 @@ export function Experience() {
 export function Galleries() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-paper text-court" aria-labelledby="galerien">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
+    <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="galerien">Galerien</h2>
       <div>
         <p className="text-[1.3rem] leading-[1.45] desktop:text-2xl">Schaut euch an, wie ein Spiel bei mir aussieht. Gebuchte Teams bekommen ihren Galerie-Link direkt von mir.</p>
@@ -131,7 +131,7 @@ export function Galleries() {
 export function Faq() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] bg-paper text-court pt-0" aria-labelledby="fragen">
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
+    <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="fragen">Fragen</h2>
       <div className="[&>details]:border-b-2 [&>details]:border-court/15">
         <details className="faq-item"><summary>Wie schnell meldest du dich nach einer Anfrage?</summary><p>So schnell wie möglich, meistens noch am selben Tag. Ihr bekommt von mir eine Zusage oder Absage und den Preis.</p></details>
@@ -151,7 +151,7 @@ export function Contact() {
   return (
 <section className="relative py-[clamp(56px,9vw,120px)] relative overflow-hidden bg-court-deep text-paper" id="kontakt" aria-labelledby="anfrage">
     <CourtFull className="top-1/2 left-1/2 w-[92%] -translate-x-1/2 -translate-y-1/2 opacity-[.09] desktop:left-auto desktop:right-[4%] desktop:w-[50%] desktop:translate-x-0 desktop:opacity-[.13]" />
-    <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] relative [&>h2]:mb-[22px] [&>h2]:max-w-[11ch] [&>h2]:text-[clamp(3rem,8vw,6.4rem)]">
+    <div className="wrap relative [&>h2]:mb-[22px] [&>h2]:max-w-[11ch] [&>h2]:text-[clamp(3rem,8vw,6.4rem)]">
       <h2 id="anfrage">Euer Spiel anfragen</h2>
       <p className="text-[1.3rem] leading-[1.45] desktop:text-2xl">Schreibt mir Datum, Mannschaft und Halle. Ich melde mich schnell zurück, meistens noch am selben Tag.</p>
       <p className="text-[1.3rem] leading-[1.45] desktop:text-2xl">Noch kein Termin? Schreibt mir einfach, dass ihr Interesse habt. Dann suchen wir zusammen ein Spiel aus.</p>
@@ -161,7 +161,7 @@ export function Contact() {
         {site.showWhatsappButton && <ButtonLink href={site.whatsapp} variant="ghost">Auf WhatsApp schreiben</ButtonLink>}
         <ButtonLink href={site.mailInquiry} variant="ghost">Mail schreiben</ButtonLink>
       </div>
-      <address className="mt-[22px] font-medium not-italic opacity-85">kontakt@alexsportsphotos.de</address>
+      <address className="mt-[14px] font-medium not-italic"><a href={site.mailInquiry} className="inline-block py-2 underline underline-offset-4">{site.email}</a></address>
     </div>
   </section>
   );
