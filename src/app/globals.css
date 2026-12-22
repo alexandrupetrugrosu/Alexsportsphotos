@@ -55,7 +55,7 @@
 
 /* Eine gemeinsame Seitenbreite: Kopf, Hero, Abschnitte und Fuß beginnen an derselben Kante. */
 @layer components {
-  .wrap { margin-inline: auto; width: min(1280px, calc(100% - 2 * clamp(20px, 5vw, 48px))); }
+  .wrap { margin-inline: auto; width: min(1680px, calc(100% - 2 * clamp(20px, 4vw, 72px))); }
 }
 
 /* Reused document typography for the legal pages. */
@@ -157,7 +157,7 @@ main > section.bg-paper + section.bg-paper::before {
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(1280px, calc(100% - 2 * clamp(20px, 5vw, 48px)));
+  width: min(1680px, calc(100% - 2 * clamp(20px, 4vw, 72px)));
   height: 1px;
   background: color-mix(in srgb, var(--color-court) 20%, transparent);
   transform: translateX(-50%);

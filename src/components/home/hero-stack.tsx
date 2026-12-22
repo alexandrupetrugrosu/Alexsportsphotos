@@ -14,7 +14,7 @@ const frame = "absolute object-cover bg-cover bg-center border-[3px] border-pape
 
 export function HeroStack() {
   return (
-    <figure className="motion-hero-photo relative m-0 flex items-center justify-center pb-6 desktop:-mr-[clamp(0px,calc(50vw_-_672px),150px)] desktop:min-h-[700px] desktop:py-6">
+    <figure className="motion-hero-photo relative m-0 flex items-center justify-center pb-6 desktop:min-h-[700px] desktop:py-6">
       <div className="relative aspect-[714/672] w-full max-w-[680px] desktop:max-w-[min(100%,900px)]">
         <div className="absolute inset-[3%]">
           {shots.map(({ src, alt, pos }) => (

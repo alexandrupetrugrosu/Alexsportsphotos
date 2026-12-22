@@ -8,7 +8,7 @@ export function Services() {
 <section className="relative py-[clamp(56px,9vw,120px)] bg-paper text-court" aria-labelledby="leistung">
     <div className="wrap grid gap-7 desktop:grid-cols-[4fr_7fr] desktop:items-start desktop:gap-16 [&>h2]:desktop:text-[clamp(2.6rem,4vw,3.6rem)]">
       <h2 id="leistung">Das bekommt euer Team</h2>
-      <ul className="m-0 list-none p-0 [&>li]:relative [&>li]:max-w-[62ch] [&>li]:border-b-2 [&>li]:border-court/15 [&>li]:py-[18px] [&>li]:pl-[26px] [&>li]:desktop:py-[22px] [&>li]:desktop:text-[1.35rem] [&>li]:desktop:leading-[1.45] [&>li:first-child]:pt-0 [&>li]:before:absolute [&>li]:before:top-[30px] [&>li]:before:left-0 [&>li]:before:h-[3px] [&>li]:before:w-3 [&>li]:before:bg-court [&>li]:before:content-[''] [&>li:first-child]:before:top-3">
+      <ul className="m-0 list-none p-0 [&>li]:relative [&>li]:border-b-2 [&>li]:border-court/15 [&>li]:py-[18px] [&>li]:pl-[26px] [&>li]:desktop:py-[22px] [&>li]:desktop:text-[1.35rem] [&>li]:desktop:leading-[1.45] [&>li:first-child]:pt-0 [&>li]:before:absolute [&>li]:before:top-[30px] [&>li]:before:left-0 [&>li]:before:h-[3px] [&>li]:before:w-3 [&>li]:before:bg-court [&>li]:before:content-[''] [&>li:first-child]:before:top-3">
         <li><strong>Rund 130 bearbeitete Bilder pro Spiel.</strong> Aktion, Jubel, Bank und Mannschaftsfoto.</li>
         <li><strong>Die meisten online direkt nach Abpfiff.</strong> Ich bearbeite schon während des Spiels. Gibt es in der Halle kein Internet, kommen sie am selben Tag.</li>
         <li><strong>Kurze Videoclips</strong> für euren Instagram-Kanal.</li>
