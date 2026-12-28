@@ -24,17 +24,18 @@ export function Statistics() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let started = false;
-    const updateNumber = (number: HTMLElement, value: number) => {
+    const updateNumber = (number: HTMLElement, value: number, done = false) => {
       const slots = number.querySelectorAll<HTMLElement>("[data-digit]");
       const characters = formatNumber.format(value).padStart(slots.length, " ");
       slots.forEach((slot, index) => {
         const current = slot.querySelector<HTMLElement>("[data-digit-current]")!;
         if (current.textContent !== characters[index]) current.textContent = characters[index];
+        slot.toggleAttribute("data-one", done && characters[index] === "1");
       });
     };
     const render = (progress: number) => {
       numbers.forEach((number, index) => {
-        updateNumber(number, Math.floor(statistics[index].value * progress));
+        updateNumber(number, Math.floor(statistics[index].value * progress), progress === 1);
       });
     };
     const finish = () => {
@@ -59,7 +60,7 @@ export function Statistics() {
           const fraction = -Math.expm1(-stat.steepness * progress)
             / -Math.expm1(-stat.steepness);
           const value = progress === 1 ? stat.value : Math.floor(stat.value * fraction);
-          updateNumber(number, value);
+          updateNumber(number, value, progress === 1);
           if (progress < 1) running = true;
         });
         if (running) frame = requestAnimationFrame(tick);
@@ -80,16 +81,16 @@ export function Statistics() {
 
   return (
     <section ref={sectionRef} aria-labelledby="statistiken" className="border-t border-court/15 bg-paper py-16 desktop:py-24">
-      <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))]">
-        <h2 id="statistiken" className="mb-10 desktop:mb-14">Spielmomente in Zahlen.</h2>
-        <dl className="m-0 grid gap-9 min-[600px]:grid-cols-2 desktop:grid-cols-[1.45fr_1fr_1fr_1fr] desktop:gap-0">
+      <div className="wrap">
+        <h2 id="statistiken" className="mb-10 desktop:mb-14">Spielmomente in Zahlen</h2>
+        <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-8 desktop:grid-cols-[1.45fr_1fr_1fr_1fr] desktop:gap-0">
           {statistics.map((stat, index) => (
             <div key={stat.label} className={`flex flex-col border-t border-court/15 pt-6 desktop:pt-0 desktop:border-t-0 ${index > 0 ? "desktop:border-l desktop:pl-8" : ""} ${index < 3 ? "desktop:pr-8" : ""}`}>
               <dt className="order-2 mt-3 text-xl font-semibold">{stat.label}</dt>
-              <dd className="order-1 m-0 font-display text-[clamp(5rem,15vw,8rem)] desktop:text-[clamp(4.5rem,6.4vw,6.75rem)] leading-[.9] font-extrabold tracking-[-.03em] text-court tabular-nums">
+              <dd className="order-1 m-0 font-display text-[clamp(3.2rem,15vw,8rem)] desktop:text-[clamp(4.5rem,6.4vw,6.75rem)] leading-[.9] font-extrabold tracking-[-.03em] text-court tabular-nums">
                 <span aria-hidden="true" data-stat-number className="stat-number">
                   {Array.from(formatNumber.format(stat.value)).map((character, digitIndex) => (
-                    <span key={digitIndex} data-digit className={character === "." ? "stat-digit stat-separator" : "stat-digit"}>
+                    <span key={digitIndex} data-digit data-one={character === "1" ? "" : undefined} className={character === "." ? "stat-digit stat-separator" : "stat-digit"}>
                       <span data-digit-current>{character}</span>
                     </span>
                   ))}

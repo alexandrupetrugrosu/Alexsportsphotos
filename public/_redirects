@@ -9,5 +9,5 @@
 /impressum/          /impressum   301
 /datenschutz/        /datenschutz 301
 /karte/              /karte       301
-# Alte Pixieset-Galerielinks (alexsportsphotos.de/name/) zur neuen Galerie-Adresse
+# Alte Galerielinks (alexsportsphotos.de/name/) zur neuen Galerie-Adresse
 /:galerie/           https://galerie.alexsportsphotos.de/:galerie/   302

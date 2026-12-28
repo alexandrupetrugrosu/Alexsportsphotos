@@ -3,7 +3,7 @@
 // Bildschirmgröße gleich überdecken. Das Mittelbild liegt oben.
 const shots = [
   { src: "stack-team", alt: "Frisch Auf! Göppingen jubelt mit dem Trainer nach dem Spiel", pos: "left-[0%] top-[14.3%] w-[33.3%] h-[31.8%] -rotate-[6deg]" },
-  { src: "stack-spielerin8", alt: "Spielerin mit der Nummer 8 holt mit ausgebreiteten Armen zum Wurf aus", pos: "left-[66.4%] top-[0%] w-[33.6%] h-[43.5%] rotate-[3deg]" },
+  { src: "stack-spielerin8", alt: "Spielerin mit der Nummer 8 breitet die Arme aus, von hinten fotografiert", pos: "left-[66.4%] top-[0%] w-[33.6%] h-[43.5%] rotate-[3deg]" },
   { src: "stack-torhueterin", alt: "Torhüterin vom ESV Regensburg streckt sich nach einem Wurf", pos: "left-[1.1%] top-[44%] w-[31.9%] h-[43.5%] rotate-[3deg]" },
   { src: "stack-allach43", alt: "Spieler von TSV München-Allach mit der Nummer 43 im Sprungwurf", pos: "left-[66.4%] top-[43.5%] w-[33.6%] h-[43.5%] rotate-[4deg]" },
   { src: "fag-5", alt: "Göppinger Spieler mit der Nummer 11 springt mit dem Ball durch die Abwehr", pos: "left-[33.1%] top-[68.8%] w-[35%] h-[30.7%] -rotate-[3deg] object-[50%_35%]" },
@@ -14,11 +14,11 @@ const frame = "absolute object-cover bg-cover bg-center border-[3px] border-pape
 
 export function HeroStack() {
   return (
-    <figure className="motion-hero-photo relative m-0 flex items-center justify-center overflow-hidden px-2 pb-6 desktop:min-h-[740px] desktop:py-6 desktop:pr-6 desktop:pl-0">
+    <figure className="motion-hero-photo relative m-0 flex items-center justify-center pb-6 desktop:min-h-[700px] desktop:py-6">
       <div className="relative aspect-[714/672] w-full max-w-[680px] desktop:max-w-[min(100%,900px)]">
         <div className="absolute inset-[3%]">
           {shots.map(({ src, alt, pos }) => (
-            <img key={src} className={`${frame} lqip-${src} ${pos}`} src={`/img/${src}-800.jpg`} srcSet={`/img/${src}-480.jpg 480w, /img/${src}-800.jpg 800w, /img/${src}-1600.jpg 1600w`} sizes="(min-width: 900px) 22vw, 42vw" width="800" height="1000" alt={alt} fetchPriority="high" decoding="async" />
+            <img key={src} className={`${frame} lqip-${src} ${pos}`} src={`/img/${src}-800.webp`} srcSet={`/img/${src}-480.webp 480w, /img/${src}-800.webp 800w, /img/${src}-1100.webp 1100w, /img/${src}-1600.webp 1600w`} sizes="(min-width: 900px) 22vw, 42vw" width="800" height="1000" alt={alt} fetchPriority={src === "stack-main" ? "high" : "low"} decoding="async" />
           ))}
         </div>
       </div>

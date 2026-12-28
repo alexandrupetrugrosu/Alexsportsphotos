@@ -53,6 +53,11 @@
   :focus-visible { @apply outline-3 outline-offset-3 outline-accent; }
 }
 
+/* Eine gemeinsame Seitenbreite: Kopf, Hero, Abschnitte und Fuß beginnen an derselben Kante. */
+@layer components {
+  .wrap { margin-inline: auto; width: min(1680px, calc(100% - 2 * clamp(20px, 4vw, 72px))); }
+}
+
 /* Reused document typography for the legal pages. */
 @layer components {
   .legal-copy h1 { @apply mb-8 text-[clamp(3rem,7vw,5rem)] leading-[.95]; }
@@ -72,7 +77,6 @@
   background: var(--color-accent); transform-origin: left;
   transform: scaleX(var(--reading-progress, 0)); pointer-events: none;
 }
-.motion-hero-photo { overflow: hidden; }
 .motion-gallery li { position: relative; overflow: hidden; isolation: isolate; }
 .motion-button { position: relative; overflow: hidden; isolation: isolate; }
 
@@ -142,6 +146,8 @@
 .stat-number { display: inline-flex; white-space: pre; vertical-align: top; -webkit-text-stroke: .65px currentColor; }
 .stat-digit { position: relative; display: inline-block; width: .46em; height: 1.12em; line-height: 1.12; overflow: clip; text-align: center; }
 .stat-separator { width: .16em; }
+/* Die 1 ist schmal: ohne eigene Breite entstehen Lücken ("1 1.439"). */
+.stat-digit[data-one] { width: .32em; }
 .stat-digit > span { display: block; }
 .stat-digit-outgoing { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 /* Separate consecutive light sections without adding lines at color changes. */
@@ -151,7 +157,7 @@ main > section.bg-paper + section.bg-paper::before {
   position: absolute;
   top: 0;
   left: 50%;
-  width: min(1180px, calc(100% - 2 * clamp(20px, 5vw, 48px)));
+  width: min(1680px, calc(100% - 2 * clamp(20px, 4vw, 72px)));
   height: 1px;
   background: color-mix(in srgb, var(--color-court) 20%, transparent);
   transform: translateX(-50%);
@@ -190,7 +196,7 @@ main > section.bg-paper + section.bg-paper.pt-0 {
 .photo-lightbox {
   position: fixed; inset: 0; width: 100%; max-width: none;
   height: 100dvh; max-height: none; margin: 0; border: 0; padding: 0;
-  background: rgba(7,12,22,.68); color: var(--color-paper); overscroll-behavior: contain;
+  background: rgba(7,12,22,.94); color: var(--color-paper); overscroll-behavior: contain;
 }
 .photo-lightbox::backdrop { background: transparent; }
 .lightbox-layout { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }

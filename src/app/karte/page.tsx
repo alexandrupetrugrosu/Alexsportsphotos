@@ -10,7 +10,7 @@ export default function Page() {
   return (
 <main id="inhalt" className="flex-1 min-h-screen pt-14 pb-[72px] relative overflow-hidden bg-court-deep text-paper [&>svg]:top-1/2 [&>svg]:right-0 [&>svg]:h-[125%] [&>svg]:w-auto [&>svg]:-translate-y-1/2 [&>svg]:opacity-25 [&>svg]:desktop:opacity-40">
   <CourtLines />
-  <div className="mx-auto w-[min(1180px,calc(100%_-_2_*_clamp(20px,5vw,48px)))] relative max-w-[520px] [&>h1]:mb-4 [&>h1]:text-[clamp(3.2rem,13vw,5.2rem)] [&>h1]:leading-[.9]">
+  <div className="wrap relative max-w-[520px] [&>h1]:mb-4 [&>h1]:text-[clamp(3.2rem,13vw,5.2rem)] [&>h1]:leading-[.9]">
     <h1>Alexandru Grosu</h1>
     <p className="text-[1.3rem] leading-[1.45] desktop:text-2xl">Handball-Fotograf aus Augsburg. Die meisten Bilder sind direkt nach Abpfiff online.</p>
     <div className="mt-7 flex flex-wrap gap-3 flex-col [&>a]:text-center">

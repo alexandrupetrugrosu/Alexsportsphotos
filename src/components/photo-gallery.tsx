@@ -28,6 +28,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
     if (!image || !thumbnail) return "scale(.85)";
     const target = thumbnail.getBoundingClientRect();
     const large = image.getBoundingClientRect();
+    if (!large.width || !large.height) return "scale(.85)";
     return `translate(${target.left - large.left}px, ${target.top - large.top}px) scale(${target.width / large.width}, ${target.height / large.height})`;
   };
   const photo = active === null ? null : photos[active];
@@ -43,8 +44,9 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
     setActive((current) => current === null ? null : (current + direction + photos.length) % photos.length);
   };
   const close = async () => {
-    if (active === null || busy.current) return;
-    if (reducedMotion()) { setActive(null); return; }
+    if (active === null) return;
+    // Schließen gilt immer, auch mitten im Blättern oder Öffnen (dann ohne Animation).
+    if (reducedMotion() || busy.current) { setActive(null); return; }
     busy.current = true;
     const tasks: Promise<void>[] = [];
     if (imageRef.current) tasks.push(play(imageRef.current, [
@@ -52,7 +54,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
       { transform: thumbnailTransform(active), opacity: 1 },
     ], 420));
     if (dialogRef.current) {
-      tasks.push(play(dialogRef.current, [{ backgroundColor: "rgba(7,12,22,.68)" }, { backgroundColor: "transparent" }], 420));
+      tasks.push(play(dialogRef.current, [{ backgroundColor: "rgba(7,12,22,.94)" }, { backgroundColor: "transparent" }], 420));
       dialogRef.current.querySelectorAll<HTMLElement>(".lightbox-toolbar, .lightbox-bottom").forEach((control) => {
         tasks.push(play(control, [{ opacity: 1 }, { opacity: 0 }], 140));
       });
@@ -85,7 +87,7 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
     closeRef.current?.focus({ preventScroll: true });
     if (!reducedMotion() && imageRef.current && active !== null) {
       busy.current = true;
-      void play(dialog, [{ backgroundColor: "transparent" }, { backgroundColor: "rgba(7,12,22,.68)" }], 440);
+      void play(dialog, [{ backgroundColor: "transparent" }, { backgroundColor: "rgba(7,12,22,.94)" }], 440);
       void play(imageRef.current, [
         { transform: thumbnailTransform(active), opacity: 1 },
         { transform: "none", opacity: 1 },
@@ -151,7 +153,13 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
                 }
               }}
             >
-              <img ref={imageRef} key={photo.src} src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} className="lightbox-image" draggable={false} decoding="async" />
+              <img ref={imageRef} key={photo.src} src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} className="lightbox-image" style={{
+                // Größe steht vor dem Laden fest; bis das große Bild da ist, sieht man das Vorschaubild.
+                width: `min(100%, calc((100dvh - 156px) * ${photo.width / photo.height}))`,
+                aspectRatio: `${photo.width} / ${photo.height}`,
+                backgroundImage: `url("${thumbnails.current[active!]?.currentSrc || photo.src}")`,
+                backgroundSize: "cover",
+              }} draggable={false} decoding="async" />
             </figure>
             <div className="lightbox-bottom">
               <div className="lightbox-navigation">

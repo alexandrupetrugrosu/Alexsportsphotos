@@ -8,7 +8,6 @@ export const site = {
   whatsapp: "https://wa.me/491624109827",
   // WhatsApp-Button im Kontaktbereich erst nach Test einschalten
   showWhatsappButton: false,
-  // nach Domain-Umzug wieder: https://galerie.alexsportsphotos.de/
   galleries: "https://galerie.alexsportsphotos.de/",
   mailInquiry: "mailto:kontakt@alexsportsphotos.de?subject=Spiel%20anfragen&body=Datum%3A%20%0D%0AVerein%20und%20Mannschaft%3A%20%0D%0AHalle%3A%20%0D%0A",
 };
