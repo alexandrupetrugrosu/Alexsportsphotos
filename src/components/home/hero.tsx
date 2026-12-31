@@ -16,7 +16,7 @@ export function Hero() {
               <span className="block">vor dem Duschen.</span>
             </h1>
           </hgroup>
-          <p className="mt-[22px] max-w-[41ch] text-[1.05rem] leading-[1.55] text-[#d4d8e0] desktop:mt-7 desktop:text-[1.2rem]">Handballfotograf aus Augsburg. Vom Jugendspiel bis zur Jugendbundesliga – in Bayern und Baden‑Württemberg.</p>
+          <p className="mt-[22px] max-w-[41ch] text-[1.05rem] leading-[1.55] text-[#d4d8e0] desktop:mt-7 desktop:text-[1.2rem]">Handballfotograf aus Augsburg. Vom Jugendspiel bis zur Jugendbundesliga, in Bayern und Baden‑Württemberg.</p>
           <div className="mt-[30px] flex flex-wrap gap-3.5">
             <ButtonLink href="/#kontakt">Spiel anfragen</ButtonLink>
             <ButtonLink href="/#bilder" variant="ghost" className="bg-court!">Impressionen ansehen</ButtonLink>
